@@ -1,0 +1,145 @@
+<%- include("./partials/header") %>
+
+<%
+let totalMRP = 0;
+let totalDiscount = 0;
+
+user.cart.forEach(product => {
+    totalMRP += product.price;
+    totalDiscount += product.discount;
+});
+
+let platformFee = 20;
+let totalAmount = totalMRP - totalDiscount + platformFee;
+%>
+
+<div class="w-full min-h-screen flex items-start px-20 py-20 gap-10">
+
+    <!-- Cart Items -->
+    <div class="w-[35%] flex flex-col gap-6">
+
+        <% user.cart.forEach(function(product){ %>
+
+            <div class="rounded-md overflow-hidden shadow-lg">
+
+                <!-- Image -->
+                <div
+                    class="w-full h-80 flex justify-center items-center"
+                    style="background-color:<%= product.bgcolor %>;"
+                >
+                    <img
+                        class="h-[18rem] object-contain"
+                        src="data:image/jpeg;base64,<%= product.image.toString('base64') %>"
+                        alt="<%= product.name %>"
+                    >
+                </div>
+
+                <!-- Details -->
+                <div
+                    class="px-5 py-4"
+                    style="background-color:<%= product.panelcolor %>;"
+                >
+
+                    <div class="flex justify-between items-center">
+
+                        <h3
+                            class="text-2xl font-semibold"
+                            style="color:<%= product.textcolor %>;"
+                        >
+                            <%= product.name %>
+                        </h3>
+
+                        <h3
+                            class="text-xl font-bold"
+                            style="color:<%= product.textcolor %>;"
+                        >
+                            ₹ <%= product.price - product.discount %>
+                        </h3>
+
+                    </div>
+
+                    <% if(product.discount > 0){ %>
+
+                        <p
+                            class="line-through mt-2"
+                            style="color:<%= product.textcolor %>;"
+                        >
+                            ₹ <%= product.price %>
+                        </p>
+
+                        <p class="text-green-600 mt-1">
+                            Save ₹ <%= product.discount %>
+                        </p>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+
+
+    <!-- Price Breakdown -->
+    <div class="w-[65%]">
+
+        <h2 class="text-3xl font-semibold mb-8">
+            Price Breakdown
+        </h2>
+
+        <div class="space-y-5 text-lg">
+
+            <div class="flex justify-between">
+                <span>Total MRP</span>
+                <span>₹ <%= totalMRP %></span>
+            </div>
+
+            <div class="flex justify-between">
+                <span>Discount on MRP</span>
+                <span class="text-green-600">
+                    - ₹ <%= totalDiscount %>
+                </span>
+            </div>
+
+            <div class="flex justify-between">
+                <span>Platform Fee</span>
+                <span>₹ <%= platformFee %></span>
+            </div>
+
+            <div class="flex justify-between">
+                <span>Shipping Fee</span>
+                <span class="text-green-600">
+                    FREE
+                </span>
+            </div>
+
+        </div>
+
+        <div class="w-full h-[1px] bg-zinc-300 my-8"></div>
+
+        <div class="flex justify-between">
+
+            <h2 class="text-2xl font-semibold">
+                Total Amount
+            </h2>
+
+            <h2 class="text-2xl font-bold text-green-600">
+                ₹ <%= totalAmount %>
+            </h2>
+
+        </div>
+
+        <button
+            class="mt-8 bg-black text-white px-10 py-3 rounded hover:bg-zinc-800 transition"
+        >
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</div>
+
+<%- include("./partials/footer") %>
